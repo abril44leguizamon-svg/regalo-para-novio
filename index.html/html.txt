@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión Romántico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,500;0,700;1,600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f75c63;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- STICKERS DEL FONDO --- */
+        .sticker {
+            position: absolute;
+            user-select: none;
+            filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.15));
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .sticker-badge {
+            background: white;
+            padding: 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sticker-heart {
+            color: #f75c63;
+            font-size: 1.5rem;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* Posiciones exactas */
+        .pos-1  { top: 8%; left: 8%; transform: rotate(-10deg); }
+        .pos-2  { top: 18%; left: 4%; transform: rotate(15deg); }
+        .pos-3  { top: 32%; left: 3%; font-size: 2.2rem; }
+        .pos-4  { bottom: 38%; left: 4%; }
+        .pos-5  { bottom: 25%; left: 7%; }
+        .pos-6  { bottom: 12%; left: 3%; }
+        .pos-7  { top: 16%; left: 28%; }
+        .pos-8  { top: 23%; left: 24%; }
+        .pos-9  { top: 46%; left: 24%; font-size: 2rem; }
+        .pos-10 { bottom: 33%; left: 24%; }
+        .pos-11 { bottom: 18%; left: 27%; }
+        .pos-12 { bottom: 12%; left: 31%; }
+
+        .pos-13 { top: 16%; right: 28%; }
+        .pos-14 { top: 24%; right: 24%; }
+        .pos-15 { top: 48%; right: 25%; font-size: 1.8rem; }
+        .pos-16 { bottom: 32%; right: 27%; }
+
+        .pos-17 { top: 16%; right: 22%; font-size: 2.2rem; }
+        .pos-18 { top: 30%; right: 22%; }
+        .pos-19 { top: 38%; right: 25%; }
+        .pos-20 { bottom: 34%; right: 21%; }
+        .pos-21 { bottom: 18%; right: 24%; }
+
+        .pos-22 { top: 8%; right: 8%; font-size: 2.8rem; }
+        .pos-23 { top: 23%; right: 6%; }
+        .pos-24 { top: 33%; right: 9%; }
+        .pos-25 { bottom: 38%; right: 4%; font-size: 2.2rem; }
+        .pos-26 { bottom: 18%; right: 5%; }
+
+        .sparkle {
+            position: absolute;
+            color: #ffffff;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            z-index: 1;
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+        }
+
+        .login-card {
+            background-color: #ffeff2;
+            border: 3px dashed #ffffff;
+            border-radius: 20px;
+            padding: 35px 30px;
+            width: 340px;
+            text-align: center;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.5);
+        }
+
+        .corner-rose {
+            position: absolute;
+            font-size: 1.6rem;
+            z-index: 15;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        .top-left     { top: -12px; left: -12px; }
+        .top-right    { top: -12px; right: -12px; }
+        .bottom-left  { bottom: -12px; left: -12px; }
+        .bottom-right { bottom: -12px; right: -12px; }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            color: #a81329;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .title-rose { font-size: 1.2rem; }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .label {
+            color: #a81329;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            display: block;
+            font-family: 'Georgia', serif;
+        }
+
+        .input-box {
+            position: relative;
+            background-color: #ffffff;
+            border: 2px solid #ffb3c1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .input-icon {
+            width: 28px;
+            height: 28px;
+            background-color: #ff758f;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .input-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1.1rem;
+            color: #333333;
+            font-family: 'Montserrat', sans-serif;
+            background: transparent;
+        }
+
+        .btn-wrapper {
+            position: relative;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(180deg, #ff6b81 0%, #ee3855 100%);
+            border: 2px solid #ffffff;
+            border-radius: 22px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(238, 56, 85, 0.4);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-submit:hover { transform: scale(1.02); }
+
+        .btn-rose-left, .btn-rose-right {
+            position: absolute;
+            font-size: 1.3rem;
+            z-index: 20;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .btn-rose-left  { left: -8px; }
+        .btn-rose-right { right: -8px; }
+
+        #error-msg {
+            color: #b30000;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* --- ANIMACIÓN DEL CORAZÓN QUE SE EXPANDE --- */
+        .heart-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 15rem;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+        }
+
+        .heart-overlay.expand {
+            transform: translate(-50%, -50%) scale(12);
+            opacity: 1;
+        }
+
+        /* --- SEGUNDA PARTE CON TUS FRASES PERSONALIZADAS --- */
+        .second-screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            width: 90%;
+            max-width: 480px;
+            z-index: 20;
+        }
+
+        .second-screen.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .content-card {
+            background-color: #ffeff2;
+            border: 3px dashed #ffffff;
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .content-card h1 {
+            font-family: 'Great Vibes', cursive;
+            color: #a81329;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #ee3855;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+        }
+
+        .love-text {
+            color: #4a4a4a;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid #ffc2d1;
+        }
+
+        .love-badge {
+            display: inline-block;
+            background: #ffffff;
+            padding: 10px 22px;
+            border-radius: 20px;
+            color: #ee3855;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.5);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKERS Y DECORACIÓN DE FONDO -->
+    <div class="sticker pos-1"><span class="sticker-heart">🤍</span></div>
+    <div class="sticker pos-2">🍂</div>
+    <div class="sticker pos-3"><span class="sticker-badge">🌹</span></div>
+    <div class="sticker pos-4">🤍</div>
+    <div class="sticker pos-5">🍃</div>
+    <div class="sticker pos-6">🍂</div>
+
+    <div class="sticker pos-7">🤍</div>
+    <div class="sticker pos-8">🍂</div>
+    <div class="sticker pos-9"><span class="sticker-badge">🌹</span></div>
+    <div class="sticker pos-10">🤍</div>
+    <div class="sticker pos-11">🍃</div>
+    <div class="sticker pos-12">🤍</div>
+
+    <div class="sticker pos-13">🤍</div>
+    <div class="sticker pos-14">🍂</div>
+    <div class="sticker pos-15"><span class="sticker-badge">🌹</span></div>
+    <div class="sticker pos-16">🍃</div>
+
+    <div class="sticker pos-17"><span class="sticker-badge">🌹</span></div>
+    <div class="sticker pos-18">🍂</div>
+    <div class="sticker pos-19">🍃</div>
+    <div class="sticker pos-20">🌿</div>
+    <div class="sticker pos-21">🤍</div>
+
+    <div class="sticker pos-22"><span class="sticker-badge">🌹</span></div>
+    <div class="sticker pos-23">🍂</div>
+    <div class="sticker pos-24">🍂</div>
+    <div class="sticker pos-25"><span class="sticker-badge">🌹</span></div>
+    <div class="sticker pos-26">🌿</div>
+
+    <div class="sparkle" style="top: 20%; left: 15%;">✦</div>
+    <div class="sparkle" style="top: 43%; left: 11%;">✦</div>
+    <div class="sparkle" style="bottom: 22%; left: 18%;">✦</div>
+    <div class="sparkle" style="top: 18%; right: 12%;">✦</div>
+    <div class="sparkle" style="top: 60%; right: 13%;">✦</div>
+
+    <!-- CORAZÓN PARA LA ANIMACIÓN -->
+    <div class="heart-overlay" id="heartOverlay">💖</div>
+
+    <!-- PANTALLA 1: INICIO DE SESIÓN -->
+    <div class="card-container" id="loginContainer">
+        <div class="login-card">
+            <span class="corner-rose top-left">🌹</span>
+            <span class="corner-rose top-right">🌹</span>
+            <span class="corner-rose bottom-left">🌹</span>
+            <span class="corner-rose bottom-right">🌹</span>
+
+            <div class="title">
+                <span class="title-rose">🌹</span>
+                Inicio de Sesión
+                <span class="title-rose">🌹</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="label">Nombre de Usuario</label>
+                    <div class="input-box">
+                        <div class="input-icon">👤</div>
+                        <input type="text" id="username" value="pipi" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="label">Contraseña</label>
+                    <div class="input-box">
+                        <div class="input-icon">🔒</div>
+                        <input type="password" id="password" value="pipi" required>
+                    </div>
+                </div>
+
+                <div class="btn-wrapper">
+                    <span class="btn-rose-left">🌹</span>
+                    <button type="submit" class="btn-submit">ENTRAR</button>
+                    <span class="btn-rose-right">🌹</span>
+                </div>
+
+                <p id="error-msg">¡Usuario o contraseña incorrectos! 💔</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: SEGUNDA PARTE PERSONALIZADA -->
+    <div class="second-screen" id="secondScreen">
+        <div class="content-card">
+            <span class="corner-rose top-left">🌹</span>
+            <span class="corner-rose top-right">🌹</span>
+            <span class="corner-rose bottom-left">🌹</span>
+            <span class="corner-rose bottom-right">🌹</span>
+
+            <!-- 1. Título principal -->
+            <h1>Hola amor 💕</h1>
+
+            <!-- 2. Subtítulo -->
+            <p class="subtitle">Te amaré más allá de mi último latido</p>
+            
+            <div style="font-size: 2.8rem; margin: 10px 0 20px 0;">🌹✨💖✨🌹</div>
+
+            <!-- 3. Carta / Texto romántico -->
+            <div class="love-text">
+                "La primera vez que te vi no fue amor a primera vista. Mi amor por ti se fue formando lentamente, tu personalidad, tu voz, tu pelo, tu sentido del humor, la manera en que me miras y me sonreis, poco a poco se me iba aclarando todo, eres lo que yo buscaba."
+            </div>
+
+            <div class="love-badge">Te Amo 🌹</div>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE LA ANIMACIÓN Y AUTENTICACIÓN -->
+    <script>
+        const CREDENCIAL_CORRECTA = "pipi";
+
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMsg = document.getElementById('error-msg');
+        const loginContainer = document.getElementById('loginContainer');
+        const heartOverlay = document.getElementById('heartOverlay');
+        const secondScreen = document.getElementById('secondScreen');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const userVal = usernameInput.value.trim();
+            const passVal = passwordInput.value.trim();
+
+            if (userVal === CREDENCIAL_CORRECTA && passVal === CREDENCIAL_CORRECTA) {
+                errorMsg.style.display = 'none';
+
+                // 1. Activar animación de expansión del corazón
+                heartOverlay.classList.add('expand');
+
+                // 2. A mitad de la animación, ocultar el login y mostrar la carta
+                setTimeout(() => {
+                    loginContainer.style.display = 'none';
+                    secondScreen.classList.add('show');
+                }, 600);
+
+                // 3. Desvanecer el corazón gigante
+                setTimeout(() => {
+                    heartOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        heartOverlay.style.display = 'none';
+                    }, 500);
+                }, 1000);
+
+            } else {
+                errorMsg.style.display = 'block';
+                loginContainer.classList.add('shake');
+                setTimeout(() => {
+                    loginContainer.classList.remove('shake');
+                }, 400);
+            }
+        });
+    </script>
+</body>
+</html>
